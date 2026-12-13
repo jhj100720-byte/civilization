@@ -60,13 +60,13 @@ const ZONES = [
       { type: 'tree', name: '단단한 참나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '고산 가문비나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '거대한 소나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
-      { type: 'tree', name: '산벚나무 고목', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'cherry_tree', name: '산벚나무 고목', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '계곡 느티나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
-      { type: 'tree', name: '은빛 자작나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'birch_tree', name: '은빛 자작나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '숲속 단풍나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '강변 버드나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '구릉 떡갈나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
-      { type: 'tree', name: '왕벚나무 군락', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'cherry_tree', name: '왕벚나무 군락', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'wild_wheat', name: '야생 벼·밀 군락', reqTool: 'hand', yieldItem: 'seed', yieldAmt: 2, maxHp: 1 },
       { type: 'wild_wheat', name: '야생 곡물 이삭', reqTool: 'hand', yieldItem: 'seed', yieldAmt: 2, maxHp: 1 },
       { type: 'iron_ore', name: '설산 노천 적철석', reqTool: 'stone_axe', yieldItem: 'iron_ore', yieldAmt: 2, maxHp: 3 },
@@ -127,11 +127,11 @@ const ZONES = [
       { type: 'coal', name: '갈탄 노두', reqTool: 'iron_pick', yieldItem: 'coal', yieldAmt: 3, maxHp: 3 },
       { type: 'stone', name: '화강암 암반', reqTool: 'hand', yieldItem: 'stone', yieldAmt: 3, maxHp: 2 },
       { type: 'tree', name: '고산 침엽수', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
-      { type: 'tree', name: '자작나무 숲', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'birch_tree', name: '자작나무 숲', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '산기슭 참나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '고원 소나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '설산 전나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
-      { type: 'tree', name: '계곡 물푸레나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'birch_tree', name: '계곡 물푸레나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
     ],
     spawn: { x: 2, y: 7 }
   },
@@ -188,8 +188,8 @@ const ZONES = [
       { type: 'silicon', name: '희토류·실리콘 암반', reqTool: 'iron_pick', yieldItem: 'silicon', yieldAmt: 3, maxHp: 3 },
       { type: 'wild_wheat', name: '개량 곡물 군락', reqTool: 'hand', yieldItem: 'seed', yieldAmt: 3, maxHp: 1 },
       { type: 'tree', name: '협곡 삼나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
-      { type: 'tree', name: '수정 계곡 편백나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
-      { type: 'tree', name: '오아시스 버드나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'birch_tree', name: '수정 계곡 편백나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'cherry_tree', name: '오아시스 벚나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '협곡 참나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
     ],
     spawn: { x: 2, y: 7 }
@@ -396,7 +396,7 @@ const TOOL_LEVELS = {
   ai: 5
 };
 
-function createPixelTexture(palette, seedOffset = 0, topGrassEdge = false) {
+function createPixelTexture(palette, seedOffset = 0, mode = 'noise') {
   const canvas = document.createElement('canvas');
   canvas.width = 16;
   canvas.height = 16;
@@ -405,11 +405,45 @@ function createPixelTexture(palette, seedOffset = 0, topGrassEdge = false) {
   for (let y = 0; y < 16; y++) {
     for (let x = 0; x < 16; x++) {
       const hash = Math.abs(Math.sin((x + seedOffset) * 12.9898 + (y + seedOffset) * 78.233) * 43758.5453);
-      const idx = Math.floor((hash - Math.floor(hash)) * palette.length);
+      const frac = hash - Math.floor(hash);
+      const idx = Math.floor(frac * palette.length);
       ctx.fillStyle = palette[idx];
 
-      if (topGrassEdge && y < 4 + (x % 2)) {
+      if (mode === 'grass_side' && y < 4 + (x % 2)) {
         ctx.fillStyle = y < 2 ? '#65a30d' : '#4d7c0f';
+      } else if (mode === 'bark') {
+        const stripe = (x + Math.floor(y / 3)) % 4;
+        ctx.fillStyle = stripe === 0 ? palette[0] : stripe === 2 ? palette[1] : palette[idx];
+      } else if (mode === 'birch_bark') {
+        ctx.fillStyle = frac < 0.78 ? '#f8fafc' : (frac < 0.9 ? '#cbd5e1' : '#334155');
+        if ((y === 3 || y === 8 || y === 13) && (x >= 3 && x <= 7)) {
+          ctx.fillStyle = '#1e293b';
+        }
+      } else if (mode === 'flint_stone') {
+        if ((x + y) % 5 === 0 && frac > 0.45) ctx.fillStyle = '#e2e8f0';
+        else if (y > 11 && frac > 0.6) ctx.fillStyle = '#4d7c0f';
+      } else if (mode === 'iron_vein') {
+        const vein = Math.abs((x - 8) + Math.sin(y * 0.7) * 3) < 2.2 || (x > 9 && y > 6 && y < 12);
+        ctx.fillStyle = vein ? (frac > 0.4 ? '#ea580c' : '#9a3412') : palette[idx % 2];
+      } else if (mode === 'coal_seam') {
+        const layer = (y % 4 === 0) ? '#090d16' : (frac > 0.7 ? '#334155' : '#1e293b');
+        ctx.fillStyle = layer;
+      } else if (mode === 'copper_quartz') {
+        const nugget = (x >= 3 && x <= 7 && y >= 4 && y <= 9) || (x >= 9 && x <= 13 && y >= 8 && y <= 13);
+        if (nugget) {
+          ctx.fillStyle = frac > 0.55 ? '#10b981' : '#d97706';
+        } else {
+          ctx.fillStyle = frac > 0.6 ? '#fef3c7' : '#d6d3d1';
+        }
+      } else if (mode === 'silicon_basalt') {
+        const crystalPatch = (x >= 4 && x <= 11 && y >= 3 && y <= 12 && ((x + y) % 2 === 0));
+        ctx.fillStyle = crystalPatch ? (frac > 0.4 ? '#38bdf8' : '#0284c7') : palette[idx % 2];
+      } else if (mode === 'wheat_stalk') {
+        if (x % 3 === 1) {
+          ctx.fillStyle = y < 6 ? '#facc15' : (y < 11 ? '#eab308' : '#65a30d');
+        } else {
+          ctx.fillStyle = y > 11 ? '#4d7c0f' : '#fef08a';
+        }
       }
       ctx.fillRect(x, y, 1, 1);
     }
@@ -425,17 +459,28 @@ function createPixelTexture(palette, seedOffset = 0, topGrassEdge = false) {
 function buildMinecraftTextures() {
   const grassTop = createPixelTexture(['#65a30d', '#4d7c0f', '#84cc16', '#3f6212'], 1);
   const dirt = createPixelTexture(['#78350f', '#92400e', '#5c2d0c', '#854d0e'], 2);
-  const grassSide = createPixelTexture(['#78350f', '#92400e', '#5c2d0c'], 3, true);
+  const grassSide = createPixelTexture(['#78350f', '#92400e', '#5c2d0c'], 3, 'grass_side');
   const stone = createPixelTexture(['#64748b', '#475569', '#94a3b8', '#334155'], 4);
   const snowTop = createPixelTexture(['#ffffff', '#f1f5f9', '#e2e8f0', '#f8fafc'], 5);
-  const snowSide = createPixelTexture(['#64748b', '#475569', '#94a3b8'], 6, false);
+  const snowSide = createPixelTexture(['#64748b', '#475569', '#94a3b8'], 6);
   const water = createPixelTexture(['#0284c7', '#0369a1', '#38bdf8', '#0ea5e9'], 7);
-  const oakLog = createPixelTexture(['#451a03', '#78350f', '#3b1604', '#5c2d0c'], 8);
+  const oakLog = createPixelTexture(['#3b1604', '#5c2d0c', '#78350f', '#451a03'], 8, 'bark');
+  const cherryLog = createPixelTexture(['#3f1d2e', '#582940', '#703452', '#2e1320'], 18, 'bark');
+  const birchLog = createPixelTexture(['#f8fafc', '#e2e8f0', '#334155'], 19, 'birch_bark');
   const cherryLeaves = createPixelTexture(['#f9a8d4', '#f472b6', '#fbcfe8', '#ec4899'], 9);
   const spruceLeaves = createPixelTexture(['#14532d', '#166534', '#052e16', '#15803d'], 10);
+  const oakLeaves = createPixelTexture(['#15803d', '#16a34a', '#22c55e', '#166534'], 20);
+  const birchLeaves = createPixelTexture(['#84cc16', '#a3e635', '#65a30d', '#bef264'], 21);
   const farmland = createPixelTexture(['#451a03', '#713f12', '#3b1604'], 11);
   const crystal = createPixelTexture(['#4f46e5', '#6366f1', '#38bdf8', '#3730a3'], 12);
   const planks = createPixelTexture(['#b45309', '#92400e', '#d97706', '#78350f'], 13);
+
+  const flintStoneTex = createPixelTexture(['#64748b', '#475569', '#94a3b8', '#334155'], 22, 'flint_stone');
+  const ironOreTex = createPixelTexture(['#475569', '#64748b', '#ea580c', '#9a3412'], 23, 'iron_vein');
+  const coalOreTex = createPixelTexture(['#1e293b', '#0f172a', '#334155'], 24, 'coal_seam');
+  const copperSilicaTex = createPixelTexture(['#d97706', '#10b981', '#fef3c7', '#78716c'], 25, 'copper_quartz');
+  const siliconOreTex = createPixelTexture(['#1e293b', '#334155', '#0284c7', '#38bdf8'], 26, 'silicon_basalt');
+  const wheatTex = createPixelTexture(['#facc15', '#eab308', '#65a30d', '#fef08a'], 27, 'wheat_stalk');
 
   return {
     grassBlock: [
@@ -462,11 +507,34 @@ function buildMinecraftTextures() {
       opacity: 0.85
     }),
     oakLogMat: new THREE.MeshLambertMaterial({ map: oakLog }),
+    cherryLogMat: new THREE.MeshLambertMaterial({ map: cherryLog }),
+    birchLogMat: new THREE.MeshLambertMaterial({ map: birchLog }),
     cherryMat: new THREE.MeshLambertMaterial({ map: cherryLeaves }),
     spruceMat: new THREE.MeshLambertMaterial({ map: spruceLeaves }),
+    oakLeavesMat: new THREE.MeshLambertMaterial({ map: oakLeaves }),
+    birchLeavesMat: new THREE.MeshLambertMaterial({ map: birchLeaves }),
     farmlandMat: new THREE.MeshLambertMaterial({ map: farmland }),
     crystalMat: new THREE.MeshLambertMaterial({ map: crystal }),
     planksMat: new THREE.MeshLambertMaterial({ map: planks }),
+
+    flintStoneMat: new THREE.MeshStandardMaterial({ map: flintStoneTex, roughness: 0.78, metalness: 0.08 }),
+    quartzChipMat: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.25, metalness: 0.1 }),
+    ironOreMat: new THREE.MeshStandardMaterial({ map: ironOreTex, roughness: 0.55, metalness: 0.45 }),
+    ironNuggetMat: new THREE.MeshStandardMaterial({ color: 0xc2410c, roughness: 0.35, metalness: 0.72 }),
+    coalOreMat: new THREE.MeshStandardMaterial({ map: coalOreTex, roughness: 0.42, metalness: 0.25 }),
+    copperSilicaMat: new THREE.MeshStandardMaterial({ map: copperSilicaTex, roughness: 0.45, metalness: 0.35 }),
+    copperMetalMat: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3, metalness: 0.78 }),
+    quartzCrystalMat: new THREE.MeshStandardMaterial({
+      color: 0xfef9c3,
+      roughness: 0.15,
+      metalness: 0.1,
+      transparent: true,
+      opacity: 0.88
+    }),
+    siliconOreMat: new THREE.MeshStandardMaterial({ map: siliconOreTex, roughness: 0.4, metalness: 0.5 }),
+    siliconCrystalMat: new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.18, metalness: 0.82 }),
+    wheatMat: new THREE.MeshStandardMaterial({ map: wheatTex, roughness: 0.75 }),
+    wheatGrainMat: new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.6 }),
   };
 }
 
@@ -493,7 +561,9 @@ function generateRandomizedZoneNodes(zone) {
       if (tpl.type === 'iron_ore' || tpl.type === 'coal') return c.t === 5 || c.t === 3;
       if (tpl.type === 'copper_silica' || tpl.type === 'silicon') return c.t === 6;
       if (tpl.type === 'wild_wheat') return c.t === 4 || (c.t === 0 && c.h <= 1);
-      if (tpl.type === 'tree') return c.t === 2 || c.t === 8 || c.t === 0;
+      if (tpl.type === 'tree' || tpl.type === 'cherry_tree' || tpl.type === 'birch_tree') {
+        return c.t === 2 || c.t === 8 || c.t === 0;
+      }
       return c.t === 0 || c.t === 2 || c.t === 3;
     });
     if (!chosen) {
@@ -540,8 +610,9 @@ export default function App() {
   const [currentTool, setCurrentTool] = useState('hand');
 
   const [cameraMode, setCameraMode] = useState('third');
-  const [zoomScale, setZoomScale] = useState(1.0);
-  const [viewSizeMode, setViewSizeMode] = useState('full'); // 'full' | 'compact'
+  const [zoomScale, setZoomScale] = useState(1.22);
+  const [cameraYaw, setCameraYaw] = useState(0);
+  const [viewSizeMode, setViewSizeMode] = useState('full');
   const [activeModal, setActiveModal] = useState(null);
   const [selectedTechId, setSelectedTechId] = useState('stone_axe');
   const [craftGrid, setCraftGrid] = useState(Array(9).fill(null));
@@ -554,6 +625,8 @@ export default function App() {
 
   const lastMoveTimeRef = useRef(0);
   const mountRef = useRef(null);
+  const isDraggingCamRef = useRef(false);
+  const dragStartXRef = useRef(0);
 
   const sceneStateRef = useRef({
     zoneIdx: 0,
@@ -562,7 +635,8 @@ export default function App() {
     unlockedTechs: [],
     currentTool: 'hand',
     cameraMode: 'third',
-    zoomScale: 1.0
+    zoomScale: 1.22,
+    cameraYaw: 0
   });
 
   const currentZone = ZONES[zoneIdx];
@@ -577,9 +651,10 @@ export default function App() {
       unlockedTechs,
       currentTool,
       cameraMode,
-      zoomScale
+      zoomScale,
+      cameraYaw
     };
-  }, [zoneIdx, player, nodes, unlockedTechs, currentTool, cameraMode, zoomScale]);
+  }, [zoneIdx, player, nodes, unlockedTechs, currentTool, cameraMode, zoomScale, cameraYaw]);
 
   const showToast = useCallback((text, tone = 'info') => {
     setToastMsg({ text, tone });
@@ -600,6 +675,7 @@ export default function App() {
     }
   }, []);
 
+  // 고퀄리티 마인크래프트 3D 복셀 지형·디테일 자원·캐릭터 투시 렌더링 엔진
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
@@ -607,50 +683,57 @@ export default function App() {
     const textures = buildMinecraftTextures();
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x93c5fd);
-    scene.fog = new THREE.FogExp2(0xbae6fd, 0.018);
+    scene.fog = new THREE.FogExp2(0xbae6fd, 0.015);
 
     const camera = new THREE.PerspectiveCamera(
-      50,
+      48,
       container.clientWidth / container.clientHeight,
       0.1,
-      140
+      150
     );
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x3f6212, 0.82);
+    const hemiLight = new THREE.HemisphereLight(0xf0f9ff, 0x3f6212, 0.92);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
+    const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.32);
     sunLight.position.set(18, 28, 16);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.width = 2048;
     sunLight.shadow.mapSize.height = 2048;
     sunLight.shadow.camera.near = 2;
-    sunLight.shadow.camera.far = 70;
-    const d = 18;
+    sunLight.shadow.camera.far = 75;
+    const d = 20;
     sunLight.shadow.camera.left = -d;
     sunLight.shadow.camera.right = d;
     sunLight.shadow.camera.top = d;
     sunLight.shadow.camera.bottom = -d;
     scene.add(sunLight);
 
+    const rimLight = new THREE.DirectionalLight(0xbae6fd, 0.48);
+    rimLight.position.set(-16, 14, -14);
+    scene.add(rimLight);
+
+    // 하늘 위 마인크래프트식 입체 흰 구름
     const cloudGroup = new THREE.Group();
     const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
-    const cloudCoords = [
-      [-10, 13, -8, 5, 3],
-      [2, 14, -10, 7, 4],
-      [11, 13.5, -4, 4, 3],
-      [-6, 13.5, 5, 6, 3],
-      [8, 14, 7, 5, 4]
-    ];
-    cloudCoords.forEach(([cx, cy, cz, cw, cd]) => {
+    [
+      [-10, 14, -8, 5, 3],
+      [2, 15, -10, 7, 4],
+      [11, 14.5, -4, 4, 3],
+      [-6, 14.5, 5, 6, 3],
+      [8, 15, 7, 5, 4]
+    ].forEach(([cx, cy, cz, cw, cd]) => {
       const cMesh = new THREE.Mesh(new THREE.BoxGeometry(cw, 0.75, cd), cloudMat);
       cMesh.position.set(cx, cy, cz);
       cloudGroup.add(cMesh);
@@ -670,17 +753,14 @@ export default function App() {
     fpArmMesh.rotation.set(0.25, -0.2, 0);
     fpHandGroup.add(fpArmMesh);
 
-    const fpToolStick = new THREE.Mesh(
-      new THREE.BoxGeometry(0.05, 0.45, 0.05),
-      textures.oakLogMat
-    );
+    const fpToolStick = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.45, 0.05), textures.oakLogMat);
     fpToolStick.position.set(0.36, -0.15, -0.78);
     fpToolStick.rotation.set(-0.35, 0, 0.15);
     fpHandGroup.add(fpToolStick);
 
     const fpToolHead = new THREE.Mesh(
       new THREE.BoxGeometry(0.28, 0.11, 0.08),
-      new THREE.MeshLambertMaterial({ color: 0x94a3b8 })
+      new THREE.MeshLambertMaterial({ color: 0xfbbf24 })
     );
     fpToolHead.position.set(0.36, 0.04, -0.84);
     fpToolHead.rotation.set(-0.35, 0, 0.15);
@@ -688,33 +768,48 @@ export default function App() {
     camera.add(fpHandGroup);
     scene.add(camera);
 
-    // 시인성을 대폭 강화한 3인칭 복셀 플레이어 캐릭터
+    // 3인칭 복셀 플레이어 캐릭터 + X-Ray 투시 실루엣
     const playerGroup = new THREE.Group();
 
     const groundRing = new THREE.Mesh(
-      new THREE.RingGeometry(0.45, 0.65, 24),
+      new THREE.RingGeometry(0.46, 0.68, 28),
       new THREE.MeshBasicMaterial({
         color: 0xfef08a,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.92
+        opacity: 0.95,
+        depthTest: false
       })
     );
     groundRing.rotation.x = -Math.PI / 2;
-    groundRing.position.y = 0.05;
+    groundRing.position.y = 0.06;
+    groundRing.renderOrder = 10;
     playerGroup.add(groundRing);
+
+    const xrayMat = new THREE.MeshBasicMaterial({
+      color: 0x22d3ee,
+      transparent: true,
+      opacity: 0.42,
+      depthTest: false,
+      depthWrite: false
+    });
+    const xrayBody = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.78, 0.44), xrayMat);
+    xrayBody.position.y = 0.82;
+    xrayBody.renderOrder = 9;
+    const xrayHead = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.62), xrayMat);
+    xrayHead.position.y = 1.48;
+    xrayHead.renderOrder = 9;
+    playerGroup.add(xrayBody, xrayHead);
 
     const legGeo = new THREE.BoxGeometry(0.24, 0.46, 0.26);
     const legMat = new THREE.MeshLambertMaterial({ color: 0x1e3a8a });
     const leftLeg = new THREE.Mesh(legGeo, legMat);
     leftLeg.position.set(-0.14, 0.23, 0);
     leftLeg.castShadow = true;
-    playerGroup.add(leftLeg);
-
     const rightLeg = new THREE.Mesh(legGeo, legMat);
     rightLeg.position.set(0.14, 0.23, 0);
     rightLeg.castShadow = true;
-    playerGroup.add(rightLeg);
+    playerGroup.add(leftLeg, rightLeg);
 
     const bodyMat = new THREE.MeshLambertMaterial({ color: 0x06b6d4 });
     const bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.72, 0.38), bodyMat);
@@ -753,11 +848,12 @@ export default function App() {
     playerGroup.add(hairMesh);
 
     const beaconMarker = new THREE.Mesh(
-      new THREE.ConeGeometry(0.24, 0.42, 4),
-      new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+      new THREE.ConeGeometry(0.25, 0.44, 4),
+      new THREE.MeshBasicMaterial({ color: 0xfacc15, depthTest: false })
     );
     beaconMarker.rotation.x = Math.PI;
-    beaconMarker.position.y = 2.25;
+    beaconMarker.position.y = 2.28;
+    beaconMarker.renderOrder = 11;
     playerGroup.add(beaconMarker);
 
     const rightArmPivot = new THREE.Group();
@@ -777,24 +873,59 @@ export default function App() {
     rightArmPivot.add(tpToolHead);
     playerGroup.add(rightArmPivot);
 
-    playerGroup.scale.set(1.12, 1.12, 1.12);
+    playerGroup.scale.set(1.15, 1.15, 1.15);
     scene.add(playerGroup);
 
     let lastRenderedSig = '';
     const animatedProps = [];
+    const canopyClusters = [];
     const blockGeo = new THREE.BoxGeometry(1, 1, 1);
 
+    // 디테일이 살아있는 복셀 나무 생성기 (시야 가림 자동 반투명화 지원)
     const buildVoxelTree = (gx, topY, gz, kind) => {
       const trunkH = kind === 'cherry' ? 3 : 4;
+      const logMat =
+        kind === 'cherry'
+          ? textures.cherryLogMat
+          : kind === 'birch'
+          ? textures.birchLogMat
+          : textures.oakLogMat;
+
+      // 뿌리 버팀목 4방향
+      [
+        [0.24, 0],
+        [-0.24, 0],
+        [0, 0.24],
+        [0, -0.24]
+      ].forEach(([rx, rz]) => {
+        const root = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.35, 0.22), logMat);
+        root.position.set(gx + rx, topY + 0.17, gz + rz);
+        root.castShadow = true;
+        worldGroup.add(root);
+      });
+
       for (let i = 0; i < trunkH; i++) {
-        const log = new THREE.Mesh(blockGeo, textures.oakLogMat);
+        const log = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1, 0.68), logMat);
         log.position.set(gx, topY + 0.5 + i, gz);
         log.castShadow = true;
         log.receiveShadow = true;
         worldGroup.add(log);
       }
 
-      if (kind === 'cherry') {
+      const leafBaseMat =
+        kind === 'cherry'
+          ? textures.cherryMat
+          : kind === 'birch'
+          ? textures.birchLeavesMat
+          : kind === 'oak'
+          ? textures.oakLeavesMat
+          : textures.spruceMat;
+      const leafMat = leafBaseMat.clone();
+      leafMat.transparent = true;
+      leafMat.opacity = 1.0;
+      const leafMeshes = [];
+
+      if (kind === 'cherry' || kind === 'oak' || kind === 'birch') {
         const offsets = [
           [0, 3, 0], [1, 3, 0], [-1, 3, 0], [0, 3, 1], [0, 3, -1],
           [1, 3, 1], [-1, 3, 1], [1, 3, -1], [-1, 3, -1],
@@ -803,11 +934,12 @@ export default function App() {
           [0, 4, 0], [1, 4, 0], [-1, 4, 0], [0, 4, 1], [0, 4, -1]
         ];
         offsets.forEach(([ox, oy, oz]) => {
-          const leaf = new THREE.Mesh(blockGeo, textures.cherryMat);
+          const leaf = new THREE.Mesh(blockGeo, leafMat);
           leaf.position.set(gx + ox, topY + 0.5 + oy, gz + oz);
           leaf.castShadow = true;
           leaf.receiveShadow = true;
           worldGroup.add(leaf);
+          leafMeshes.push(leaf);
         });
       } else {
         for (let layer = 0; layer < 3; layer++) {
@@ -816,19 +948,28 @@ export default function App() {
           for (let ox = -r; ox <= r; ox++) {
             for (let oz = -r; oz <= r; oz++) {
               if (Math.abs(ox) === r && Math.abs(oz) === r && r > 0) continue;
-              const leaf = new THREE.Mesh(blockGeo, textures.spruceMat);
+              const leaf = new THREE.Mesh(blockGeo, leafMat);
               leaf.position.set(gx + ox, ly, gz + oz);
               leaf.castShadow = true;
               leaf.receiveShadow = true;
               worldGroup.add(leaf);
+              leafMeshes.push(leaf);
             }
           }
         }
-        const tip = new THREE.Mesh(blockGeo, textures.spruceMat);
+        const tip = new THREE.Mesh(blockGeo, leafMat);
         tip.position.set(gx, topY + 5.5, gz);
         tip.castShadow = true;
         worldGroup.add(tip);
+        leafMeshes.push(tip);
       }
+
+      canopyClusters.push({
+        gx,
+        gz,
+        leafMat,
+        leafMeshes
+      });
     };
 
     const rebuildWorldMeshes = (state) => {
@@ -836,6 +977,7 @@ export default function App() {
         worldGroup.remove(worldGroup.children[0]);
       }
       animatedProps.length = 0;
+      canopyClusters.length = 0;
 
       const zData = ZONES[state.zoneIdx];
       const hasBridge = state.unlockedTechs.includes('waterwheel');
@@ -918,11 +1060,11 @@ export default function App() {
         }
       }
 
-      const sheepSpots = [
+      // 풀밭 위 돌아다니는 복셀 양 2마리
+      [
         { x: 11, y: 8 },
         { x: 15, y: 6 }
-      ];
-      sheepSpots.forEach((sp, i) => {
+      ].forEach((sp, i) => {
         const sh = zData.heightMap[sp.y][sp.x] * 0.55;
         const sheepGroup = new THREE.Group();
         const wool = new THREE.Mesh(
@@ -951,57 +1093,289 @@ export default function App() {
         });
       });
 
+      // 인공 발광·부유·상단 마커 없이 16x16 전용 텍스처 & 정교한 입체 복셀 모델링으로 채집 자원 렌더링
       state.nodes.forEach((n) => {
         if (n.hp <= 0) return;
         const gx = n.x - MAP_W / 2;
         const gz = n.y - MAP_H / 2;
         const groundY = zData.heightMap[n.y][n.x] * 0.55;
 
-        if (n.type === 'tree') {
-          buildVoxelTree(gx, groundY, gz, zData.terrain[n.y][n.x] === 8 ? 'cherry' : 'spruce');
-          const marker = new THREE.Mesh(
-            new THREE.RingGeometry(0.36, 0.52, 16),
-            new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide })
+        if (n.type === 'tree' || n.type === 'cherry_tree' || n.type === 'birch_tree') {
+          const treeKind =
+            n.type === 'cherry_tree'
+              ? 'cherry'
+              : n.type === 'birch_tree'
+              ? 'birch'
+              : zData.terrain[n.y][n.x] === 8
+              ? 'cherry'
+              : 'oak';
+          buildVoxelTree(gx, groundY, gz, treeKind);
+        } else if (n.type === 'stone') {
+          // 부싯돌·차돌멩이 입체 바위 무더기 + 석영 결정 조각
+          const rockGroup = new THREE.Group();
+          rockGroup.position.set(gx, groundY, gz);
+
+          const mainRock = new THREE.Mesh(
+            new THREE.BoxGeometry(0.58, 0.46, 0.54),
+            textures.flintStoneMat
           );
-          marker.rotation.x = -Math.PI / 2;
-          marker.position.set(gx, groundY + 0.04, gz);
-          worldGroup.add(marker);
+          mainRock.position.set(-0.06, 0.23, -0.04);
+          mainRock.rotation.y = 0.22;
+          mainRock.castShadow = true;
+          mainRock.receiveShadow = true;
+          rockGroup.add(mainRock);
+
+          const subRock1 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.36, 0.3, 0.34),
+            textures.flintStoneMat
+          );
+          subRock1.position.set(0.24, 0.15, 0.2);
+          subRock1.rotation.y = -0.35;
+          subRock1.castShadow = true;
+          rockGroup.add(subRock1);
+
+          const subRock2 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.3, 0.22, 0.28),
+            textures.flintStoneMat
+          );
+          subRock2.position.set(-0.26, 0.11, 0.22);
+          subRock2.rotation.y = 0.48;
+          subRock2.castShadow = true;
+          rockGroup.add(subRock2);
+
+          const quartzChip = new THREE.Mesh(
+            new THREE.BoxGeometry(0.18, 0.26, 0.18),
+            textures.quartzChipMat
+          );
+          quartzChip.position.set(0.14, 0.38, -0.14);
+          quartzChip.rotation.set(0.15, 0.4, -0.2);
+          rockGroup.add(quartzChip);
+
+          worldGroup.add(rockGroup);
         } else if (n.type === 'stick') {
-          const bush = new THREE.Mesh(
-            new THREE.BoxGeometry(0.65, 0.45, 0.65),
-            textures.cherryMat
+          // 수피 질감의 엇갈린 나뭇가지 3줄기 + 잎사귀 다발
+          const stickGroup = new THREE.Group();
+          stickGroup.position.set(gx, groundY, gz);
+
+          const branch1 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.76, 0.11, 0.12),
+            textures.oakLogMat
           );
-          bush.position.set(gx, groundY + 0.22, gz);
-          bush.castShadow = true;
-          worldGroup.add(bush);
+          branch1.position.set(0, 0.08, 0.05);
+          branch1.rotation.set(0.05, 0.35, 0.12);
+          branch1.castShadow = true;
+          stickGroup.add(branch1);
+
+          const branch2 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.68, 0.1, 0.11),
+            textures.cherryLogMat
+          );
+          branch2.position.set(0.05, 0.13, -0.06);
+          branch2.rotation.set(-0.08, -0.55, -0.15);
+          branch2.castShadow = true;
+          stickGroup.add(branch2);
+
+          const branch3 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.52, 0.09, 0.09),
+            textures.oakLogMat
+          );
+          branch3.position.set(-0.1, 0.18, 0.02);
+          branch3.rotation.set(0.1, 1.1, 0.22);
+          stickGroup.add(branch3);
+
+          const leafCluster1 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.24, 0.18, 0.24),
+            zData.terrain[n.y][n.x] === 8 ? textures.cherryMat : textures.oakLeavesMat
+          );
+          leafCluster1.position.set(0.26, 0.18, 0.12);
+          leafCluster1.castShadow = true;
+          stickGroup.add(leafCluster1);
+
+          const leafCluster2 = new THREE.Mesh(
+            new THREE.BoxGeometry(0.2, 0.15, 0.2),
+            textures.oakLeavesMat
+          );
+          leafCluster2.position.set(-0.24, 0.16, -0.14);
+          stickGroup.add(leafCluster2);
+
+          worldGroup.add(stickGroup);
         } else if (n.type === 'wild_wheat') {
-          const wheat = new THREE.Mesh(
-            new THREE.BoxGeometry(0.55, 0.5, 0.55),
-            new THREE.MeshLambertMaterial({ color: 0xfacc15 })
+          // 7줄기 황금 곡물 이삭 군락 + 녹색 잎 밑동
+          const wheatGroup = new THREE.Group();
+          wheatGroup.position.set(gx, groundY, gz);
+
+          const baseTuft = new THREE.Mesh(
+            new THREE.BoxGeometry(0.62, 0.14, 0.62),
+            textures.oakLeavesMat
           );
-          wheat.position.set(gx, groundY + 0.25, gz);
-          worldGroup.add(wheat);
-        } else {
-          const oreColor =
-            n.type === 'iron_ore'
-              ? 0xea580c
-              : n.type === 'coal'
-              ? 0x1e293b
-              : n.type === 'copper_silica'
-              ? 0xf59e0b
-              : n.type === 'silicon'
-              ? 0x38bdf8
-              : 0x94a3b8;
-          const rock = new THREE.Mesh(
-            new THREE.BoxGeometry(0.76, 0.68, 0.76),
-            new THREE.MeshLambertMaterial({ color: oreColor })
+          baseTuft.position.y = 0.07;
+          wheatGroup.add(baseTuft);
+
+          [
+            [-0.2, -0.18, 0.56, 0.08],
+            [0.18, -0.16, 0.62, -0.1],
+            [0, 0, 0.68, 0.05],
+            [-0.18, 0.18, 0.54, 0.12],
+            [0.2, 0.16, 0.6, -0.08],
+            [-0.04, -0.22, 0.52, -0.06],
+            [0.08, 0.2, 0.58, 0.09]
+          ].forEach(([sx, sz, sh, tilt]) => {
+            const stalk = new THREE.Mesh(
+              new THREE.BoxGeometry(0.11, sh, 0.11),
+              textures.wheatMat
+            );
+            stalk.position.set(sx, sh / 2, sz);
+            stalk.rotation.z = tilt;
+            stalk.castShadow = true;
+            wheatGroup.add(stalk);
+
+            const ear = new THREE.Mesh(
+              new THREE.BoxGeometry(0.14, 0.18, 0.14),
+              textures.wheatGrainMat
+            );
+            ear.position.set(sx - tilt * 0.25, sh + 0.04, sz);
+            ear.rotation.z = tilt * 1.8;
+            wheatGroup.add(ear);
+          });
+
+          worldGroup.add(wheatGroup);
+        } else if (n.type === 'iron_ore') {
+          // 붉은 적철석 광맥 바위 + 돌출 금속 철광 덩어리
+          const ironGroup = new THREE.Group();
+          ironGroup.position.set(gx, groundY, gz);
+
+          const hostRock = new THREE.Mesh(
+            new THREE.BoxGeometry(0.76, 0.64, 0.74),
+            textures.ironOreMat
           );
-          rock.position.set(gx, groundY + 0.34, gz);
-          rock.castShadow = true;
-          worldGroup.add(rock);
+          hostRock.position.y = 0.32;
+          hostRock.castShadow = true;
+          hostRock.receiveShadow = true;
+          ironGroup.add(hostRock);
+
+          [
+            [0.28, 0.42, 0.24, 0.26],
+            [-0.26, 0.35, -0.22, 0.24],
+            [0.05, 0.66, -0.08, 0.28]
+          ].forEach(([ox, oy, oz, sz]) => {
+            const nugget = new THREE.Mesh(
+              new THREE.BoxGeometry(sz, sz, sz),
+              textures.ironNuggetMat
+            );
+            nugget.position.set(ox, oy, oz);
+            nugget.rotation.set(0.3, 0.5, 0.2);
+            nugget.castShadow = true;
+            ironGroup.add(nugget);
+          });
+
+          worldGroup.add(ironGroup);
+        } else if (n.type === 'coal') {
+          // 계단식 층리 결의 역청탄·무연탄 탄층 블록
+          const coalGroup = new THREE.Group();
+          coalGroup.position.set(gx, groundY, gz);
+
+          const lowerSeam = new THREE.Mesh(
+            new THREE.BoxGeometry(0.82, 0.38, 0.8),
+            textures.coalOreMat
+          );
+          lowerSeam.position.y = 0.19;
+          lowerSeam.castShadow = true;
+          lowerSeam.receiveShadow = true;
+          coalGroup.add(lowerSeam);
+
+          const upperSeam = new THREE.Mesh(
+            new THREE.BoxGeometry(0.58, 0.34, 0.56),
+            textures.coalOreMat
+          );
+          upperSeam.position.set(-0.08, 0.52, 0.06);
+          upperSeam.rotation.y = 0.18;
+          upperSeam.castShadow = true;
+          coalGroup.add(upperSeam);
+
+          const anthraciteChunk = new THREE.Mesh(
+            new THREE.BoxGeometry(0.32, 0.24, 0.32),
+            textures.coalOreMat
+          );
+          anthraciteChunk.position.set(0.24, 0.44, -0.2);
+          anthraciteChunk.rotation.y = -0.3;
+          coalGroup.add(anthraciteChunk);
+
+          worldGroup.add(coalGroup);
+        } else if (n.type === 'copper_silica') {
+          // 사암 모암 + 청동빛 구리 덩어리 + 반투명 육각 석영(규사) 결정 기둥
+          const csGroup = new THREE.Group();
+          csGroup.position.set(gx, groundY, gz);
+
+          const baseBlock = new THREE.Mesh(
+            new THREE.BoxGeometry(0.76, 0.52, 0.76),
+            textures.copperSilicaMat
+          );
+          baseBlock.position.y = 0.26;
+          baseBlock.castShadow = true;
+          baseBlock.receiveShadow = true;
+          csGroup.add(baseBlock);
+
+          const copperLump = new THREE.Mesh(
+            new THREE.BoxGeometry(0.32, 0.28, 0.3),
+            textures.copperMetalMat
+          );
+          copperLump.position.set(-0.2, 0.56, 0.14);
+          copperLump.rotation.set(0.15, 0.4, 0.1);
+          copperLump.castShadow = true;
+          csGroup.add(copperLump);
+
+          [
+            [0.16, 0.68, -0.1, 0.18, 0.46, 0.18],
+            [0.24, 0.58, 0.14, 0.14, 0.34, -0.22],
+            [0.02, 0.6, -0.22, 0.13, 0.32, 0.15]
+          ].forEach(([qx, qy, qz, qw, qh, tilt]) => {
+            const prism = new THREE.Mesh(
+              new THREE.BoxGeometry(qw, qh, qw),
+              textures.quartzCrystalMat
+            );
+            prism.position.set(qx, qy, qz);
+            prism.rotation.z = tilt;
+            prism.rotation.x = tilt * 0.6;
+            csGroup.add(prism);
+          });
+
+          worldGroup.add(csGroup);
+        } else if (n.type === 'silicon') {
+          // 암회색 현무암 모암 + 날카로운 금속광택 푸른 단결정 실리콘 결정군
+          const siGroup = new THREE.Group();
+          siGroup.position.set(gx, groundY, gz);
+
+          const matrixBlock = new THREE.Mesh(
+            new THREE.BoxGeometry(0.78, 0.5, 0.78),
+            textures.siliconOreMat
+          );
+          matrixBlock.position.y = 0.25;
+          matrixBlock.castShadow = true;
+          matrixBlock.receiveShadow = true;
+          siGroup.add(matrixBlock);
+
+          [
+            [0, 0.74, 0, 0.24, 0.56, 0],
+            [-0.22, 0.62, 0.15, 0.16, 0.42, 0.25],
+            [0.22, 0.64, -0.14, 0.17, 0.44, -0.24],
+            [0.14, 0.58, 0.22, 0.14, 0.34, -0.18],
+            [-0.16, 0.58, -0.2, 0.14, 0.34, 0.2]
+          ].forEach(([sx, sy, sz, sw, sh, tilt]) => {
+            const crystalPillar = new THREE.Mesh(
+              new THREE.BoxGeometry(sw, sh, sw),
+              textures.siliconCrystalMat
+            );
+            crystalPillar.position.set(sx, sy, sz);
+            crystalPillar.rotation.set(tilt * 0.5, 0.4, tilt);
+            crystalPillar.castShadow = true;
+            siGroup.add(crystalPillar);
+          });
+
+          worldGroup.add(siGroup);
         }
       });
 
+      // 건설된 3D 문명 건축물 렌더링
       TECH_TREE.forEach((tech) => {
         if (!state.unlockedTechs.includes(tech.id) || !tech.buildPos) return;
         if (tech.buildPos.zone !== state.zoneIdx) return;
@@ -1018,10 +1392,7 @@ export default function App() {
           crop.position.set(bx, groundY + 0.15, bz);
           worldGroup.add(crop);
         } else if (tech.buildPos.type === 'furnace') {
-          const furnace = new THREE.Mesh(
-            new THREE.BoxGeometry(0.9, 1.0, 0.9),
-            textures.stoneMat
-          );
+          const furnace = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.0, 0.9), textures.stoneMat);
           furnace.position.set(bx, groundY + 0.5, bz);
           furnace.castShadow = true;
           worldGroup.add(furnace);
@@ -1033,10 +1404,7 @@ export default function App() {
           fire.position.set(bx, groundY + 0.35, bz);
           worldGroup.add(fire);
         } else if (tech.buildPos.type === 'waterwheel') {
-          const wheel = new THREE.Mesh(
-            new THREE.TorusGeometry(0.6, 0.1, 8, 16),
-            textures.planksMat
-          );
+          const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.1, 8, 16), textures.planksMat);
           wheel.position.set(bx, groundY + 0.65, bz);
           wheel.rotation.y = Math.PI / 2;
           worldGroup.add(wheel);
@@ -1136,13 +1504,11 @@ export default function App() {
       const targetZ = st.player.y - MAP_H / 2;
       const targetY = (zData.heightMap[st.player.y]?.[st.player.x] || 0) * 0.55;
 
-      // 더 빠르고 경쾌한 3D 이동 보간
       playerGroup.position.x += (targetX - playerGroup.position.x) * 0.45;
       playerGroup.position.z += (targetZ - playerGroup.position.z) * 0.45;
       playerGroup.position.y += (targetY - playerGroup.position.y) * 0.45;
 
-      // 캐릭터 위치 강조 마커 & 링 맥동 애니메이션
-      beaconMarker.position.y = 2.25 + Math.sin(elapsed * 4.5) * 0.14;
+      beaconMarker.position.y = 2.28 + Math.sin(elapsed * 4.5) * 0.14;
       beaconMarker.rotation.y = elapsed * 2.5;
       const ringPulse = 1 + Math.sin(elapsed * 4) * 0.08;
       groundRing.scale.set(ringPulse, ringPulse, 1);
@@ -1173,7 +1539,8 @@ export default function App() {
       rightArmPivot.rotation.x = st.player.swing ? -1.35 : 0;
       fpHandGroup.rotation.x = st.player.swing ? -0.45 : Math.sin(elapsed * 2.5) * 0.02;
 
-      const zFactor = st.zoomScale || 1.0;
+      const zFactor = st.zoomScale || 1.22;
+      const yaw = st.cameraYaw || 0;
 
       if (st.cameraMode === 'first') {
         playerGroup.visible = false;
@@ -1196,16 +1563,41 @@ export default function App() {
       } else {
         playerGroup.visible = true;
         fpHandGroup.visible = false;
-        camera.fov = 50;
+        camera.fov = 48;
         camera.updateProjectionMatrix();
-        const camDistY = 8.4 / zFactor;
-        const camDistZ = 8.8 / zFactor;
+        const camDistY = 7.6 / zFactor;
+        const camRadius = 8.2 / zFactor;
+        const camOffsetX = Math.sin(yaw) * camRadius;
+        const camOffsetZ = Math.cos(yaw) * camRadius;
+
         camera.position.set(
-          playerGroup.position.x,
+          playerGroup.position.x + camOffsetX,
           playerGroup.position.y + camDistY,
-          playerGroup.position.z + camDistZ
+          playerGroup.position.z + camOffsetZ
         );
-        camera.lookAt(playerGroup.position.x, playerGroup.position.y + 0.85, playerGroup.position.z - 0.6);
+        camera.lookAt(
+          playerGroup.position.x - Math.sin(yaw) * 0.5,
+          playerGroup.position.y + 0.9,
+          playerGroup.position.z - Math.cos(yaw) * 0.5
+        );
+
+        // 카메라와 캐릭터 사이 시야를 가리는 나뭇잎 자동 반투명화 (X-Ray)
+        const camVecX = camera.position.x - playerGroup.position.x;
+        const camVecZ = camera.position.z - playerGroup.position.z;
+        const camVecLen = Math.hypot(camVecX, camVecZ) || 1;
+        const dirX = camVecX / camVecLen;
+        const dirZ = camVecZ / camVecLen;
+
+        canopyClusters.forEach((cluster) => {
+          const toTreeX = cluster.gx - playerGroup.position.x;
+          const toTreeZ = cluster.gz - playerGroup.position.z;
+          const proj = toTreeX * dirX + toTreeZ * dirZ;
+          const perp = Math.abs(toTreeX * -dirZ + toTreeZ * dirX);
+          const isBlocking = proj > -0.6 && proj < 4.5 && perp < 2.2;
+          const targetOp = isBlocking ? 0.24 : 1.0;
+          cluster.leafMat.opacity += (targetOp - cluster.leafMat.opacity) * 0.25;
+          cluster.leafMat.depthWrite = cluster.leafMat.opacity > 0.7;
+        });
       }
 
       renderer.render(scene, camera);
@@ -1289,7 +1681,6 @@ export default function App() {
     });
   }, [addLog, showToast]);
 
-  // 상향된 이동 속도 (0.12초 쿨다운으로 경쾌한 이동)
   const movePlayer = useCallback(
     (dx, dy, dir) => {
       if (activeModal) return;
@@ -1415,12 +1806,20 @@ export default function App() {
         setCameraMode((prev) => (prev === 'third' ? 'first' : 'third'));
         return;
       }
+      if (e.code === 'KeyQ') {
+        setCameraYaw((y) => y - 0.35);
+        return;
+      }
+      if (e.code === 'KeyR') {
+        setCameraYaw((y) => y + 0.35);
+        return;
+      }
       if (e.code === 'Equal' || e.code === 'NumpadAdd') {
-        setZoomScale((z) => Math.min(2.0, Number((z + 0.15).toFixed(2))));
+        setZoomScale((z) => Math.min(2.2, Number((z + 0.15).toFixed(2))));
         return;
       }
       if (e.code === 'Minus' || e.code === 'NumpadSubtract') {
-        setZoomScale((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))));
+        setZoomScale((z) => Math.max(0.65, Number((z - 0.15).toFixed(2))));
         return;
       }
       if (activeModal) return;
@@ -1438,10 +1837,27 @@ export default function App() {
   const handleWheelZoom = (e) => {
     if (activeModal) return;
     if (e.deltaY < 0) {
-      setZoomScale((z) => Math.min(2.0, Number((z + 0.1).toFixed(2))));
+      setZoomScale((z) => Math.min(2.2, Number((z + 0.12).toFixed(2))));
     } else {
-      setZoomScale((z) => Math.max(0.6, Number((z - 0.1).toFixed(2))));
+      setZoomScale((z) => Math.max(0.65, Number((z - 0.12).toFixed(2))));
     }
+  };
+
+  const handlePointerDown = (e) => {
+    if (activeModal) return;
+    isDraggingCamRef.current = true;
+    dragStartXRef.current = e.clientX;
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isDraggingCamRef.current) return;
+    const dx = e.clientX - dragStartXRef.current;
+    dragStartXRef.current = e.clientX;
+    setCameraYaw((y) => y - dx * 0.008);
+  };
+
+  const handlePointerUp = () => {
+    isDraggingCamRef.current = false;
   };
 
   const handleResetWorld = () => {
@@ -1599,7 +2015,9 @@ export default function App() {
   );
 
   const isCurrentTechLearned = learnedScienceIds.includes(selectedTech.id);
-  const activeTreeCount = nodes.filter((n) => n.type === 'tree' && n.hp > 0).length;
+  const activeTreeCount = nodes.filter(
+    (n) => (n.type === 'tree' || n.type === 'cherry_tree' || n.type === 'birch_tree') && n.hp > 0
+  ).length;
 
   return (
     <div
@@ -1647,12 +2065,37 @@ export default function App() {
           ))}
         </div>
 
-        {/* 화면 크기 / 줌 / 단축키 컨트롤 */}
+        {/* 카메라 회전 / 줌 / 화면 크기 / 단축키 컨트롤 */}
         <div className="flex flex-wrap items-center gap-1.5">
+          {/* 카메라 회전 컨트롤 */}
+          <div className="flex items-center bg-slate-100 rounded-xl border border-slate-300 px-1 py-0.5">
+            <button
+              onClick={() => setCameraYaw((y) => y - 0.4)}
+              className="px-2 py-1 text-xs font-extrabold hover:bg-white rounded-lg cursor-pointer"
+              title="시점 좌회전 (Q)"
+            >
+              ↺
+            </button>
+            <button
+              onClick={() => setCameraYaw(0)}
+              className="px-1.5 py-1 text-[11px] font-extrabold text-slate-700 hover:bg-white rounded-lg cursor-pointer"
+              title="정면 시점 초기화"
+            >
+              🧭정면
+            </button>
+            <button
+              onClick={() => setCameraYaw((y) => y + 0.4)}
+              className="px-2 py-1 text-xs font-extrabold hover:bg-white rounded-lg cursor-pointer"
+              title="시점 우회전 (R)"
+            >
+              ↻
+            </button>
+          </div>
+
           {/* 줌 배율 조절 */}
           <div className="flex items-center bg-slate-100 rounded-xl border border-slate-300 px-1 py-0.5">
             <button
-              onClick={() => setZoomScale((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))))}
+              onClick={() => setZoomScale((z) => Math.max(0.65, Number((z - 0.15).toFixed(2))))}
               className="px-2 py-1 text-xs font-extrabold hover:bg-white rounded-lg cursor-pointer"
               title="화면 축소 (-)"
             >
@@ -1662,7 +2105,7 @@ export default function App() {
               {Math.round(zoomScale * 100)}%
             </span>
             <button
-              onClick={() => setZoomScale((z) => Math.min(2.0, Number((z + 0.15).toFixed(2))))}
+              onClick={() => setZoomScale((z) => Math.min(2.2, Number((z + 0.15).toFixed(2))))}
               className="px-2 py-1 text-xs font-extrabold hover:bg-white rounded-lg cursor-pointer"
               title="화면 확대 (+)"
             >
@@ -1719,7 +2162,14 @@ export default function App() {
       </header>
 
       {/* 중앙 3D 복셀 월드 뷰포트 */}
-      <main onWheel={handleWheelZoom} className="relative flex-1 w-full h-full overflow-hidden">
+      <main
+        onWheel={handleWheelZoom}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        className="relative flex-1 w-full h-full overflow-hidden cursor-grab active:cursor-grabbing"
+      >
         <div ref={mountRef} className="w-full h-full" />
 
         {cameraMode === 'first' && (
@@ -1736,7 +2186,7 @@ export default function App() {
             <div className="text-[11px] text-amber-700 font-bold mt-1">
               {unlockedTechs.includes('waterwheel')
                 ? '🌉 강 중앙(y=7~8) 목재 다리가 건설되어 안전하게 건널 수 있습니다!'
-                : '💡 발밑 황금 링이 표시된 나무는 간석기 돌도끼(1단계)로 벌목할 수 있습니다!'}
+                : '🌲 나무 뒤로 이동해도 나뭇잎이 자동 반투명화되며, 고해상도 3D 자원을 채집할 수 있습니다!'}
             </div>
           </div>
 
@@ -1758,7 +2208,7 @@ export default function App() {
         {/* 상단 우측 실시간 활동 로그 */}
         <div className="hidden md:block absolute top-3 right-3 w-80 bg-white/90 backdrop-blur border border-slate-200 rounded-xl p-2.5 shadow-sm pointer-events-none">
           <div className="text-[11px] font-extrabold text-slate-500 mb-1">
-            📜 탐험 기록 (마우스 휠로 줌 확대/축소)
+            📜 탐험 기록 (마우스 드래그: 시점 회전 / 휠: 줌)
           </div>
           <div className="space-y-1">
             {logs.map((l, i) => (
