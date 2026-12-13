@@ -1,7 +1,7 @@
 {
-  "name": "civilization-minecraft-3d",
+  "name": "civilization-minecraft-3d-hd",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
