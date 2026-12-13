@@ -60,6 +60,13 @@ const ZONES = [
       { type: 'tree', name: '단단한 참나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '고산 가문비나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '거대한 소나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '산벚나무 고목', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '계곡 느티나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '은빛 자작나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '숲속 단풍나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '강변 버드나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '구릉 떡갈나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '왕벚나무 군락', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'wild_wheat', name: '야생 벼·밀 군락', reqTool: 'hand', yieldItem: 'seed', yieldAmt: 2, maxHp: 1 },
       { type: 'wild_wheat', name: '야생 곡물 이삭', reqTool: 'hand', yieldItem: 'seed', yieldAmt: 2, maxHp: 1 },
       { type: 'iron_ore', name: '설산 노천 적철석', reqTool: 'stone_axe', yieldItem: 'iron_ore', yieldAmt: 2, maxHp: 3 },
@@ -121,6 +128,10 @@ const ZONES = [
       { type: 'stone', name: '화강암 암반', reqTool: 'hand', yieldItem: 'stone', yieldAmt: 3, maxHp: 2 },
       { type: 'tree', name: '고산 침엽수', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
       { type: 'tree', name: '자작나무 숲', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '산기슭 참나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '고원 소나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '설산 전나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '계곡 물푸레나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
     ],
     spawn: { x: 2, y: 7 }
   },
@@ -177,6 +188,9 @@ const ZONES = [
       { type: 'silicon', name: '희토류·실리콘 암반', reqTool: 'iron_pick', yieldItem: 'silicon', yieldAmt: 3, maxHp: 3 },
       { type: 'wild_wheat', name: '개량 곡물 군락', reqTool: 'hand', yieldItem: 'seed', yieldAmt: 3, maxHp: 1 },
       { type: 'tree', name: '협곡 삼나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '수정 계곡 편백나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '오아시스 버드나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
+      { type: 'tree', name: '협곡 참나무', reqTool: 'stone_axe', yieldItem: 'log', yieldAmt: 3, maxHp: 3 },
     ],
     spawn: { x: 2, y: 7 }
   }
@@ -382,7 +396,6 @@ const TOOL_LEVELS = {
   ai: 5
 };
 
-// 마인크래프트풍 16×16 픽셀 아트 텍스처 프로시저럴 생성기
 function createPixelTexture(palette, seedOffset = 0, topGrassEdge = false) {
   const canvas = document.createElement('canvas');
   canvas.width = 16;
@@ -480,7 +493,7 @@ function generateRandomizedZoneNodes(zone) {
       if (tpl.type === 'iron_ore' || tpl.type === 'coal') return c.t === 5 || c.t === 3;
       if (tpl.type === 'copper_silica' || tpl.type === 'silicon') return c.t === 6;
       if (tpl.type === 'wild_wheat') return c.t === 4 || (c.t === 0 && c.h <= 1);
-      if (tpl.type === 'tree') return c.t === 2 || c.t === 8;
+      if (tpl.type === 'tree') return c.t === 2 || c.t === 8 || c.t === 0;
       return c.t === 0 || c.t === 2 || c.t === 3;
     });
     if (!chosen) {
@@ -527,6 +540,8 @@ export default function App() {
   const [currentTool, setCurrentTool] = useState('hand');
 
   const [cameraMode, setCameraMode] = useState('third');
+  const [zoomScale, setZoomScale] = useState(1.0);
+  const [viewSizeMode, setViewSizeMode] = useState('full'); // 'full' | 'compact'
   const [activeModal, setActiveModal] = useState(null);
   const [selectedTechId, setSelectedTechId] = useState('stone_axe');
   const [craftGrid, setCraftGrid] = useState(Array(9).fill(null));
@@ -546,7 +561,8 @@ export default function App() {
     nodes: [],
     unlockedTechs: [],
     currentTool: 'hand',
-    cameraMode: 'third'
+    cameraMode: 'third',
+    zoomScale: 1.0
   });
 
   const currentZone = ZONES[zoneIdx];
@@ -560,13 +576,10 @@ export default function App() {
       nodes,
       unlockedTechs,
       currentTool,
-      cameraMode
+      cameraMode,
+      zoomScale
     };
-  }, [zoneIdx, player, nodes, unlockedTechs, currentTool, cameraMode]);
-
-  const addLog = useCallback((msg) => {
-    setLogs((prev) => [msg, ...prev.slice(0, 5)]);
-  }, []);
+  }, [zoneIdx, player, nodes, unlockedTechs, currentTool, cameraMode, zoomScale]);
 
   const showToast = useCallback((text, tone = 'info') => {
     setToastMsg({ text, tone });
@@ -575,7 +588,18 @@ export default function App() {
     }, 1800);
   }, []);
 
-  // 고퀄리티 마인크래프트 3D 복셀 지형·나무·폭포·구름·양 렌더링 엔진
+  const addLog = useCallback((msg) => {
+    setLogs((prev) => [msg, ...prev.slice(0, 5)]);
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }, []);
+
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
@@ -583,7 +607,7 @@ export default function App() {
     const textures = buildMinecraftTextures();
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x93c5fd);
-    scene.fog = new THREE.FogExp2(0xbae6fd, 0.022);
+    scene.fog = new THREE.FogExp2(0xbae6fd, 0.018);
 
     const camera = new THREE.PerspectiveCamera(
       50,
@@ -600,8 +624,7 @@ export default function App() {
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    // 입체적인 태양광 & 하늘 반사광
-    const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x3f6212, 0.78);
+    const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x3f6212, 0.82);
     scene.add(hemiLight);
 
     const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
@@ -618,7 +641,6 @@ export default function App() {
     sunLight.shadow.camera.bottom = -d;
     scene.add(sunLight);
 
-    // 하늘 위 마인크래프트식 입체 흰 구름 레이어
     const cloudGroup = new THREE.Group();
     const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.9 });
     const cloudCoords = [
@@ -666,52 +688,102 @@ export default function App() {
     camera.add(fpHandGroup);
     scene.add(camera);
 
-    // 3인칭 복셀 플레이어 캐릭터
+    // 시인성을 대폭 강화한 3인칭 복셀 플레이어 캐릭터
     const playerGroup = new THREE.Group();
-    const bodyMat = new THREE.MeshLambertMaterial({ color: 0xd97706 });
-    const bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.65, 0.34), bodyMat);
-    bodyMesh.position.y = 0.65;
+
+    const groundRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.45, 0.65, 24),
+      new THREE.MeshBasicMaterial({
+        color: 0xfef08a,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.92
+      })
+    );
+    groundRing.rotation.x = -Math.PI / 2;
+    groundRing.position.y = 0.05;
+    playerGroup.add(groundRing);
+
+    const legGeo = new THREE.BoxGeometry(0.24, 0.46, 0.26);
+    const legMat = new THREE.MeshLambertMaterial({ color: 0x1e3a8a });
+    const leftLeg = new THREE.Mesh(legGeo, legMat);
+    leftLeg.position.set(-0.14, 0.23, 0);
+    leftLeg.castShadow = true;
+    playerGroup.add(leftLeg);
+
+    const rightLeg = new THREE.Mesh(legGeo, legMat);
+    rightLeg.position.set(0.14, 0.23, 0);
+    rightLeg.castShadow = true;
+    playerGroup.add(rightLeg);
+
+    const bodyMat = new THREE.MeshLambertMaterial({ color: 0x06b6d4 });
+    const bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.72, 0.38), bodyMat);
+    bodyMesh.position.y = 0.82;
     bodyMesh.castShadow = true;
     playerGroup.add(bodyMesh);
 
+    const scarfMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.68, 0.18, 0.44),
+      new THREE.MeshLambertMaterial({ color: 0xf43f5e })
+    );
+    scarfMesh.position.y = 1.15;
+    playerGroup.add(scarfMesh);
+
     const headMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(0.48, 0.48, 0.48),
+      new THREE.BoxGeometry(0.56, 0.56, 0.56),
       new THREE.MeshLambertMaterial({ color: 0xfed7aa })
     );
-    headMesh.position.y = 1.24;
+    headMesh.position.y = 1.48;
     headMesh.castShadow = true;
     playerGroup.add(headMesh);
 
+    const eyeGeo = new THREE.BoxGeometry(0.08, 0.08, 0.05);
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+    const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+    leftEye.position.set(-0.13, 1.5, 0.28);
+    const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
+    rightEye.position.set(0.13, 1.5, 0.28);
+    playerGroup.add(leftEye, rightEye);
+
     const hairMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(0.5, 0.14, 0.5),
-      new THREE.MeshLambertMaterial({ color: 0x451a03 })
+      new THREE.BoxGeometry(0.6, 0.18, 0.6),
+      new THREE.MeshLambertMaterial({ color: 0x3b1604 })
     );
-    hairMesh.position.y = 1.44;
+    hairMesh.position.y = 1.72;
     playerGroup.add(hairMesh);
 
+    const beaconMarker = new THREE.Mesh(
+      new THREE.ConeGeometry(0.24, 0.42, 4),
+      new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+    );
+    beaconMarker.rotation.x = Math.PI;
+    beaconMarker.position.y = 2.25;
+    playerGroup.add(beaconMarker);
+
     const rightArmPivot = new THREE.Group();
-    rightArmPivot.position.set(0.38, 0.9, 0);
+    rightArmPivot.position.set(0.42, 1.08, 0);
     const armMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(0.18, 0.52, 0.18),
+      new THREE.BoxGeometry(0.2, 0.56, 0.2),
       new THREE.MeshLambertMaterial({ color: 0xfed7aa })
     );
-    armMesh.position.y = -0.22;
+    armMesh.position.y = -0.24;
     rightArmPivot.add(armMesh);
 
     const tpToolHead = new THREE.Mesh(
-      new THREE.BoxGeometry(0.1, 0.14, 0.36),
-      new THREE.MeshLambertMaterial({ color: 0x94a3b8 })
+      new THREE.BoxGeometry(0.12, 0.18, 0.42),
+      new THREE.MeshLambertMaterial({ color: 0xfbbf24 })
     );
-    tpToolHead.position.set(0, -0.45, 0.15);
+    tpToolHead.position.set(0, -0.48, 0.18);
     rightArmPivot.add(tpToolHead);
     playerGroup.add(rightArmPivot);
+
+    playerGroup.scale.set(1.12, 1.12, 1.12);
     scene.add(playerGroup);
 
     let lastRenderedSig = '';
     const animatedProps = [];
     const blockGeo = new THREE.BoxGeometry(1, 1, 1);
 
-    // 복셀 벚나무 / 침엽수 빌드 헬퍼
     const buildVoxelTree = (gx, topY, gz, kind) => {
       const trunkH = kind === 'cherry' ? 3 : 4;
       for (let i = 0; i < trunkH; i++) {
@@ -723,7 +795,6 @@ export default function App() {
       }
 
       if (kind === 'cherry') {
-        // 분홍 벚꽃 잎 캐노피
         const offsets = [
           [0, 3, 0], [1, 3, 0], [-1, 3, 0], [0, 3, 1], [0, 3, -1],
           [1, 3, 1], [-1, 3, 1], [1, 3, -1], [-1, 3, -1],
@@ -739,7 +810,6 @@ export default function App() {
           worldGroup.add(leaf);
         });
       } else {
-        // 계단식 침엽수(가문비나무)
         for (let layer = 0; layer < 3; layer++) {
           const r = 2 - layer;
           const ly = topY + 2.5 + layer;
@@ -779,7 +849,6 @@ export default function App() {
           const gz = y - MAP_H / 2;
           const topSurfaceY = h * 0.55;
 
-          // 지형 기둥 블록 (계단식 절벽이 끊어지지 않게 아래층까지 채움)
           const minLayer = Math.max(0, h - 2);
           for (let layer = minLayer; layer <= h; layer++) {
             const isTop = layer === h;
@@ -788,9 +857,9 @@ export default function App() {
               if (tile === 1) {
                 mat = textures.waterMat;
               } else if (h >= 5) {
-                mat = textures.snowBlock; // 고지대 설산 블록
+                mat = textures.snowBlock;
               } else if (tile === 3 || tile === 5) {
-                mat = textures.stoneMat; // 절벽 바위
+                mat = textures.stoneMat;
               } else if (tile === 4 && hasAgri) {
                 mat = textures.farmlandMat;
               } else if (tile === 6) {
@@ -810,7 +879,6 @@ export default function App() {
             worldGroup.add(block);
           }
 
-          // 야생화 & 풀 장식 (초원 및 벚꽃 구릉 위)
           if ((tile === 0 || tile === 8) && h <= 3 && (x * 7 + y * 13) % 5 === 0) {
             const flower = new THREE.Mesh(
               new THREE.BoxGeometry(0.16, 0.25, 0.16),
@@ -820,7 +888,6 @@ export default function App() {
             worldGroup.add(flower);
           }
 
-          // 배경 숲(벚나무 & 침엽수) 자동 배치 (노드와 겹치지 않는 외곽 숲 타일)
           const hasNodeHere = state.nodes.some((n) => n.x === x && n.y === y && n.hp > 0);
           if (!hasNodeHere && tile === 8 && (x + y) % 3 === 0) {
             buildVoxelTree(gx, topSurfaceY, gz, 'cherry');
@@ -828,7 +895,6 @@ export default function App() {
             buildVoxelTree(gx, topSurfaceY, gz, 'spruce');
           }
 
-          // 강가 목재 다리 (4단계 물레방아 해금 시 y=7,8 건널목)
           if (tile === 1 && (y === 7 || y === 8) && hasBridge) {
             const bridge = new THREE.Mesh(
               new THREE.BoxGeometry(1, 0.18, 0.9),
@@ -840,7 +906,6 @@ export default function App() {
             worldGroup.add(bridge);
           }
 
-          // 지대 이동 포탈
           if (tile === 7) {
             const portalRing = new THREE.Mesh(
               new THREE.TorusGeometry(0.35, 0.07, 8, 20),
@@ -853,7 +918,6 @@ export default function App() {
         }
       }
 
-      // 풀밭 위 돌아다니는 귀여운 복셀 양(Sheep) 2마리 추가
       const sheepSpots = [
         { x: 11, y: 8 },
         { x: 15, y: 6 }
@@ -887,7 +951,6 @@ export default function App() {
         });
       });
 
-      // 채집 가능한 3D 자원 블록 렌더링 (지형 고도에 정확히 안착)
       state.nodes.forEach((n) => {
         if (n.hp <= 0) return;
         const gx = n.x - MAP_W / 2;
@@ -896,6 +959,13 @@ export default function App() {
 
         if (n.type === 'tree') {
           buildVoxelTree(gx, groundY, gz, zData.terrain[n.y][n.x] === 8 ? 'cherry' : 'spruce');
+          const marker = new THREE.Mesh(
+            new THREE.RingGeometry(0.36, 0.52, 16),
+            new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide })
+          );
+          marker.rotation.x = -Math.PI / 2;
+          marker.position.set(gx, groundY + 0.04, gz);
+          worldGroup.add(marker);
         } else if (n.type === 'stick') {
           const bush = new THREE.Mesh(
             new THREE.BoxGeometry(0.65, 0.45, 0.65),
@@ -932,7 +1002,6 @@ export default function App() {
         }
       });
 
-      // 건설된 3D 문명 건축물 렌더링 (고도 반영)
       TECH_TREE.forEach((tech) => {
         if (!state.unlockedTechs.includes(tech.id) || !tech.buildPos) return;
         if (tech.buildPos.zone !== state.zoneIdx) return;
@@ -1047,10 +1116,8 @@ export default function App() {
         lastRenderedSig = sig;
       }
 
-      // 하늘 구름 천천히 이동
       cloudGroup.position.x = Math.sin(elapsed * 0.08) * 3.5;
 
-      // 애니메이팅 오브젝트
       animatedProps.forEach((p) => {
         if (p.type === 'spin') p.mesh.rotation.y = elapsed * 2;
         if (p.type === 'wheel') p.mesh.rotation.x = elapsed * 2.5;
@@ -1064,54 +1131,63 @@ export default function App() {
         }
       });
 
-      // 플레이어 위치 및 지형 고도(Y) 부드러운 보간
       const zData = ZONES[st.zoneIdx];
       const targetX = st.player.x - MAP_W / 2;
       const targetZ = st.player.y - MAP_H / 2;
       const targetY = (zData.heightMap[st.player.y]?.[st.player.x] || 0) * 0.55;
 
-      playerGroup.position.x += (targetX - playerGroup.position.x) * 0.25;
-      playerGroup.position.z += (targetZ - playerGroup.position.z) * 0.25;
-      playerGroup.position.y += (targetY - playerGroup.position.y) * 0.28;
+      // 더 빠르고 경쾌한 3D 이동 보간
+      playerGroup.position.x += (targetX - playerGroup.position.x) * 0.45;
+      playerGroup.position.z += (targetZ - playerGroup.position.z) * 0.45;
+      playerGroup.position.y += (targetY - playerGroup.position.y) * 0.45;
+
+      // 캐릭터 위치 강조 마커 & 링 맥동 애니메이션
+      beaconMarker.position.y = 2.25 + Math.sin(elapsed * 4.5) * 0.14;
+      beaconMarker.rotation.y = elapsed * 2.5;
+      const ringPulse = 1 + Math.sin(elapsed * 4) * 0.08;
+      groundRing.scale.set(ringPulse, ringPulse, 1);
 
       const dirAngles = { down: 0, right: Math.PI / 2, up: Math.PI, left: -Math.PI / 2 };
       playerGroup.rotation.y = dirAngles[st.player.dir] ?? 0;
 
       bodyMat.color.setHex(
         st.unlockedTechs.includes('ai_civilization')
-          ? 0x0284c7
+          ? 0x38bdf8
           : st.unlockedTechs.includes('iron_age')
-          ? 0x475569
-          : 0xd97706
+          ? 0xf59e0b
+          : 0x06b6d4
       );
       const toolColor =
         st.currentTool === 'ai'
           ? 0x38bdf8
           : st.currentTool === 'iron_pick' || st.currentTool === 'steam'
-          ? 0xe2e8f0
+          ? 0xfef08a
           : st.currentTool === 'hand'
           ? 0xfed7aa
-          : 0x94a3b8;
+          : 0xfbbf24;
       tpToolHead.material.color.setHex(toolColor);
       fpToolHead.material.color.setHex(toolColor);
       fpToolHead.visible = st.currentTool !== 'hand';
       fpToolStick.visible = st.currentTool !== 'hand';
 
-      rightArmPivot.rotation.x = st.player.swing ? -1.3 : 0;
+      rightArmPivot.rotation.x = st.player.swing ? -1.35 : 0;
       fpHandGroup.rotation.x = st.player.swing ? -0.45 : Math.sin(elapsed * 2.5) * 0.02;
 
-      // 카메라 시점 모드 (1인칭 vs 3인칭 산맥 파노라마 쿼터뷰)
+      const zFactor = st.zoomScale || 1.0;
+
       if (st.cameraMode === 'first') {
         playerGroup.visible = false;
         fpHandGroup.visible = true;
-        camera.position.set(playerGroup.position.x, playerGroup.position.y + 1.38, playerGroup.position.z);
+        camera.fov = Math.max(32, Math.min(75, 52 / zFactor));
+        camera.updateProjectionMatrix();
+        camera.position.set(playerGroup.position.x, playerGroup.position.y + 1.48, playerGroup.position.z);
         const lookOffsets = {
-          down: [0, 1.15, 3],
-          up: [0, 1.15, -3],
-          left: [-3, 1.15, 0],
-          right: [3, 1.15, 0]
+          down: [0, 1.25, 3],
+          up: [0, 1.25, -3],
+          left: [-3, 1.25, 0],
+          right: [3, 1.25, 0]
         };
-        const off = lookOffsets[st.player.dir] || [0, 1.15, 3];
+        const off = lookOffsets[st.player.dir] || [0, 1.25, 3];
         camera.lookAt(
           playerGroup.position.x + off[0],
           playerGroup.position.y + off[1],
@@ -1120,12 +1196,16 @@ export default function App() {
       } else {
         playerGroup.visible = true;
         fpHandGroup.visible = false;
+        camera.fov = 50;
+        camera.updateProjectionMatrix();
+        const camDistY = 8.4 / zFactor;
+        const camDistZ = 8.8 / zFactor;
         camera.position.set(
           playerGroup.position.x,
-          playerGroup.position.y + 8.6,
-          playerGroup.position.z + 9.2
+          playerGroup.position.y + camDistY,
+          playerGroup.position.z + camDistZ
         );
-        camera.lookAt(playerGroup.position.x, playerGroup.position.y + 0.6, playerGroup.position.z - 1.2);
+        camera.lookAt(playerGroup.position.x, playerGroup.position.y + 0.85, playerGroup.position.z - 0.6);
       }
 
       renderer.render(scene, camera);
@@ -1141,14 +1221,17 @@ export default function App() {
     };
     window.addEventListener('resize', handleResize);
 
+    const resizeObserver = new ResizeObserver(() => handleResize());
+    resizeObserver.observe(container);
+
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
+      resizeObserver.disconnect();
       renderer.dispose();
     };
   }, []);
 
-  // 주기적 자원 재생 및 자동 생산
   useEffect(() => {
     const timer = setInterval(() => {
       setZoneNodes((prev) => {
@@ -1206,13 +1289,13 @@ export default function App() {
     });
   }, [addLog, showToast]);
 
-  // 0.25초(250ms) 이동 속도 제한이 적용된 캐릭터 이동
+  // 상향된 이동 속도 (0.12초 쿨다운으로 경쾌한 이동)
   const movePlayer = useCallback(
     (dx, dy, dir) => {
       if (activeModal) return;
 
       const now = Date.now();
-      if (now - lastMoveTimeRef.current < 250) {
+      if (now - lastMoveTimeRef.current < 120) {
         return;
       }
       lastMoveTimeRef.current = now;
@@ -1255,11 +1338,10 @@ export default function App() {
     [activeModal, player.x, player.y, currentZone.terrain, zoneIdx, unlockedTechs, applyRiverPenalty, showToast, addLog]
   );
 
-  // 자원 채집
   const handleGather = useCallback(() => {
     if (activeModal) return;
     setPlayer((p) => ({ ...p, swing: true }));
-    setTimeout(() => setPlayer((p) => ({ ...p, swing: false })), 220);
+    setTimeout(() => setPlayer((p) => ({ ...p, swing: false })), 200);
 
     const targetNode = nodes.find(
       (n) => n.hp > 0 && Math.abs(n.x - player.x) <= 1 && Math.abs(n.y - player.y) <= 1
@@ -1333,6 +1415,14 @@ export default function App() {
         setCameraMode((prev) => (prev === 'third' ? 'first' : 'third'));
         return;
       }
+      if (e.code === 'Equal' || e.code === 'NumpadAdd') {
+        setZoomScale((z) => Math.min(2.0, Number((z + 0.15).toFixed(2))));
+        return;
+      }
+      if (e.code === 'Minus' || e.code === 'NumpadSubtract') {
+        setZoomScale((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))));
+        return;
+      }
       if (activeModal) return;
 
       if (e.code === 'KeyW' || e.code === 'ArrowUp') movePlayer(0, -1, 'up');
@@ -1344,6 +1434,15 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeModal, movePlayer, handleGather]);
+
+  const handleWheelZoom = (e) => {
+    if (activeModal) return;
+    if (e.deltaY < 0) {
+      setZoomScale((z) => Math.min(2.0, Number((z + 0.1).toFixed(2))));
+    } else {
+      setZoomScale((z) => Math.max(0.6, Number((z - 0.1).toFixed(2))));
+    }
+  };
 
   const handleResetWorld = () => {
     setZoneNodes(initAllZonesNodes());
@@ -1500,28 +1599,36 @@ export default function App() {
   );
 
   const isCurrentTechLearned = learnedScienceIds.includes(selectedTech.id);
+  const activeTreeCount = nodes.filter((n) => n.type === 'tree' && n.hp > 0).length;
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-sky-100 text-slate-800 flex flex-col font-sans select-none">
+    <div
+      className={`${
+        viewSizeMode === 'compact'
+          ? 'h-[620px] max-w-5xl mx-auto my-3 rounded-2xl border-2 border-sky-300 shadow-2xl'
+          : 'h-screen w-screen'
+      } overflow-hidden bg-sky-100 text-slate-800 flex flex-col font-sans select-none transition-all`}
+    >
       {/* 상단 HUD 바 */}
-      <header className="bg-white/95 backdrop-blur border-b border-sky-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm z-20">
-        <div className="flex items-center gap-3">
+      <header className="bg-white/95 backdrop-blur border-b border-sky-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-sm z-20">
+        <div className="flex items-center gap-2.5">
           <div className="bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-extrabold text-xs">
             3D VOXEL HD
           </div>
           <div>
-            <h1 className="text-base md:text-lg font-extrabold text-slate-900 leading-tight">
+            <h1 className="text-sm md:text-base font-extrabold text-slate-900 leading-tight">
               문명 × 마인크래프트 3D 서바이벌 & 과학원리 탐구
             </h1>
-            <div className="text-xs text-slate-500">
-              현재 문명: <strong className="text-indigo-600">{currentEraObj.era}</strong> · 도구:{' '}
-              <strong className="text-amber-700">{currentEraObj.toolLabel}</strong>
+            <div className="text-[11px] text-slate-500">
+              문명: <strong className="text-indigo-600">{currentEraObj.era}</strong> · 도구:{' '}
+              <strong className="text-amber-700">{currentEraObj.toolLabel}</strong> · 숲 나무:{' '}
+              <strong className="text-emerald-700">{activeTreeCount}그루</strong>
             </div>
           </div>
         </div>
 
         {/* 지대(Zone) 전환 버튼 */}
-        <div className="flex items-center gap-1.5 bg-sky-50 p-1 rounded-xl border border-sky-200">
+        <div className="flex items-center gap-1 bg-sky-50 p-1 rounded-xl border border-sky-200">
           {ZONES.map((z, idx) => (
             <button
               key={z.id}
@@ -1529,7 +1636,7 @@ export default function App() {
                 setZoneIdx(idx);
                 setPlayer({ x: z.spawn.x, y: z.spawn.y, dir: 'down', swing: false, splash: false });
               }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+              className={`px-2 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
                 zoneIdx === idx
                   ? 'bg-sky-600 text-white shadow-sm'
                   : 'text-slate-600 hover:bg-white'
@@ -1540,38 +1647,79 @@ export default function App() {
           ))}
         </div>
 
-        {/* 주요 단축키 모달 버튼 */}
-        <div className="flex items-center gap-2">
+        {/* 화면 크기 / 줌 / 단축키 컨트롤 */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {/* 줌 배율 조절 */}
+          <div className="flex items-center bg-slate-100 rounded-xl border border-slate-300 px-1 py-0.5">
+            <button
+              onClick={() => setZoomScale((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))))}
+              className="px-2 py-1 text-xs font-extrabold hover:bg-white rounded-lg cursor-pointer"
+              title="화면 축소 (-)"
+            >
+              🔍-
+            </button>
+            <span className="px-1.5 text-[11px] font-extrabold text-slate-700">
+              {Math.round(zoomScale * 100)}%
+            </span>
+            <button
+              onClick={() => setZoomScale((z) => Math.min(2.0, Number((z + 0.15).toFixed(2))))}
+              className="px-2 py-1 text-xs font-extrabold hover:bg-white rounded-lg cursor-pointer"
+              title="화면 확대 (+)"
+            >
+              🔍+
+            </button>
+          </div>
+
+          {/* 창 크기 & 전체화면 전환 */}
+          <button
+            onClick={() => setViewSizeMode((m) => (m === 'full' ? 'compact' : 'full'))}
+            className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs cursor-pointer"
+            title="게임 창 크기 전환"
+          >
+            {viewSizeMode === 'full' ? '🗗 컴팩트창' : '🗖 꽉찬화면'}
+          </button>
+
+          <button
+            onClick={toggleFullscreen}
+            className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs cursor-pointer"
+            title="모니터 전체화면"
+          >
+            ⛶ 전체화면
+          </button>
+
           <button
             onClick={() => setCameraMode((prev) => (prev === 'third' ? 'first' : 'third'))}
-            className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs shadow cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs shadow cursor-pointer"
           >
-            👁️ {cameraMode === 'third' ? '3인칭 파노라마 (V)' : '1인칭 마크시점 (V)'}
+            👁️ {cameraMode === 'third' ? '3인칭 (V)' : '1인칭 (V)'}
           </button>
+
           <button
             onClick={() => setActiveModal((prev) => (prev === 'science' ? null : 'science'))}
-            className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow cursor-pointer"
+            className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow cursor-pointer"
           >
-            🔬 과학원리 도감 (T)
+            🔬 과학원리 (T)
           </button>
+
           <button
             onClick={() => setActiveModal((prev) => (prev === 'craft' ? null : 'craft'))}
-            className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow cursor-pointer"
+            className="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow cursor-pointer"
           >
             🔨 3×3 제작대 (E)
           </button>
+
           <button
             onClick={handleResetWorld}
-            className="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs cursor-pointer"
+            className="px-2 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-xs cursor-pointer"
             title="자원 배치를 무작위로 다시 생성"
           >
-            🔄 새 시드
+            🔄
           </button>
         </div>
       </header>
 
       {/* 중앙 3D 복셀 월드 뷰포트 */}
-      <main className="relative flex-1 w-full h-full overflow-hidden">
+      <main onWheel={handleWheelZoom} className="relative flex-1 w-full h-full overflow-hidden">
         <div ref={mountRef} className="w-full h-full" />
 
         {cameraMode === 'first' && (
@@ -1588,7 +1736,7 @@ export default function App() {
             <div className="text-[11px] text-amber-700 font-bold mt-1">
               {unlockedTechs.includes('waterwheel')
                 ? '🌉 강 중앙(y=7~8) 목재 다리가 건설되어 안전하게 건널 수 있습니다!'
-                : '⚠️ 다리 없이 폭포 강물 블록을 밟으면 물살에 보유 아이템 일부를 잃습니다.'}
+                : '💡 발밑 황금 링이 표시된 나무는 간석기 돌도끼(1단계)로 벌목할 수 있습니다!'}
             </div>
           </div>
 
@@ -1609,7 +1757,9 @@ export default function App() {
 
         {/* 상단 우측 실시간 활동 로그 */}
         <div className="hidden md:block absolute top-3 right-3 w-80 bg-white/90 backdrop-blur border border-slate-200 rounded-xl p-2.5 shadow-sm pointer-events-none">
-          <div className="text-[11px] font-extrabold text-slate-500 mb-1">📜 탐험 기록</div>
+          <div className="text-[11px] font-extrabold text-slate-500 mb-1">
+            📜 탐험 기록 (마우스 휠로 줌 확대/축소)
+          </div>
           <div className="space-y-1">
             {logs.map((l, i) => (
               <div
